@@ -4,7 +4,7 @@ const sendEmail = require('../utils/sendEmail');
 const addOrderItems = async (req, res) => {
   try {
     const { items, totalAmount, address, paymentId } = req.body;
-    if (items && items.length === 0) {
+    if (!items || items.length === 0) {
       return res.status(400).json({ message: 'No order items' });
     } else {
       const order = new orderModel({
@@ -21,8 +21,8 @@ const addOrderItems = async (req, res) => {
         <h2>Order Confirmation</h2>
         <p>Hello ${req.user.name},</p>
         <p>Your order has been successfully placed! Order ID: <strong>${createdOrder._id}</strong></p>
-        <p>Total Amount Paid: $${totalAmount.toFixed(2)}</p>
-        <p>It will be shipped to: ${address.street}, ${address.city}</p>
+        <p>Total Amount Paid: $${Number(totalAmount || 0).toFixed(2)}</p>
+        <p>It will be shipped to: ${address?.street || ''}, ${address?.city || ''}</p>
         <p>Thank you for shopping with ShopNest!</p>
       `;
 
