@@ -2,6 +2,8 @@ const dotenv = require("dotenv")
 dotenv.config()
 const app = require("./src/app")
 const connectTOdb = require("./src/config/db")
+const express = require("express");
+const path = require("path");
 
 
 // Serve frontend in production
