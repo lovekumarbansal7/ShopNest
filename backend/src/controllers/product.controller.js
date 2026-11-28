@@ -4,13 +4,13 @@ const cloudinary = require('../config/cloudinary')
 // accessed by both authorized aur unauthorized user
 const getProducts = async (req, res) => {
     try {
-        const products = await productModel.find()
+        const products = await productModel.find({})
         res.json(products)
     }
     catch (err) {
         console.log(err)
         res.status(500).json({
-            message: "server error"
+            message: err.message
         })
     }
 }
@@ -30,7 +30,7 @@ const getProductById = async (req, res) => {
         }
     }
     catch (err) {
-        req.res(500).json({
+        req.status(500).json({
             message: 'server error'
         })
     }
