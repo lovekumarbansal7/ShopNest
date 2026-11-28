@@ -4,9 +4,18 @@ const app = require("./src/app")
 const connectTOdb = require("./src/config/db")
 
 
-app.get("/", (req, res)=>{
-    res.send("ShopNest is woking properly!!")
-})
+// Serve frontend in production
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static(path.join(__dirname, '../frontend/build')));
+  
+  app.use((req, res) => {
+    res.sendFile(path.resolve(__dirname, '../frontend/build/index.html'));
+  });
+} else {
+  app.get('/', (req, res) => {
+    res.send('ShopNest API is running in Development mode...');
+  });
+}
 
 connectTOdb()
 

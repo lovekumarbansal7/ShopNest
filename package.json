@@ -4,6 +4,9 @@
   "description": "Full Stack E Commerce MERN App",
   "main": "index.js",
   "scripts": {
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "build": "cd frontend && npm install && npm run build",
+    "start": "cd backend && npm start",
     "dev:server": "cd backend && npm run dev",
     "dev:client": "cd frontend && npm start",
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\""
