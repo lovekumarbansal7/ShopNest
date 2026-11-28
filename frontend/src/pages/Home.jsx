@@ -12,7 +12,7 @@ const Home = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await api.get('/api/products');
+        const res = await api.get('/products');
         setProducts(res.data.slice(0, 4));
       } catch (error) {
         console.error(error.response?.data || error.message);
